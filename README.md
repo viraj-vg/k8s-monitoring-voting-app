@@ -53,7 +53,6 @@ User -> vote (Python) -> redis -> worker (.NET) -> db (Postgres) <- result (Node
 ```
 .
 ├── kubernetes/        # my Kubernetes YAML files
-├── monitoring/        # Helm values file for monitoring
 ├── vote/              # app code (from Docker samples)
 ├── result/            # app code (from Docker samples)
 ├── worker/            # app code (from Docker samples)
