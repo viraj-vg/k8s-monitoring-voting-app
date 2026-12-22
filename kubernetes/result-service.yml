@@ -1,0 +1,15 @@
+#akms
+apiVersion: v1
+kind: Service
+metadata:
+  name: result-svc
+  namespace: voting-app
+spec:
+  type: ClusterIP
+  selector:
+    app: result
+  ports:
+  - protocol: TCP
+    port: 5001
+    targetPort: 80
+

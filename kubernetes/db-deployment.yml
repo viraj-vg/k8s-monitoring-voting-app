@@ -1,0 +1,35 @@
+#akms
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: voting-app
+  name: voting-db
+  labels:
+    app: voting-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: voting-db
+  template:
+    metadata:
+      labels:
+        app: voting-db
+    spec:
+      containers:
+      - name: voting-db            
+        image: postgres:13.3-alpine
+        env:
+          - name: POSTGRES_USER
+            value: postgres
+          - name: POSTGRES_PASSWORD
+            value: postgres
+        ports:
+          - containerPort: 5432
+        volumeMounts:
+        - name: voting-db-data
+          mountPath: /var/lib/postgresql/data
+      volumes:                    
+      - name: voting-db-data
+        persistentVolumeClaim:
+          claimName: voting-db-pvc

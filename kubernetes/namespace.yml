@@ -1,0 +1,6 @@
+#akms
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: voting-app

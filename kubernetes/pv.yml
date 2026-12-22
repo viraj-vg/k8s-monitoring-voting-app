@@ -1,0 +1,14 @@
+#akms
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: voting-db-pv
+
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /mnt/data/voting-db

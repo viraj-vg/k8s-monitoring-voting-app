@@ -1,0 +1,15 @@
+#akms
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: voting-app
+spec:
+  type: ClusterIP
+  selector:
+    app: voting-db
+  ports:
+  - protocol: TCP
+    port: 5432
+    targetPort: 5432
+
