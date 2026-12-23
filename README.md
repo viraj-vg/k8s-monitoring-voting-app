@@ -312,4 +312,3 @@ The Postgres data stays on the node in `/mnt/data/voting-db` because the PV uses
 ## Credit and license
 
 - Application code and Dockerfiles: [dockersamples/example-voting-app](https://github.com/dockersamples/example-voting-app)
-- See the `LICENSE` file in this repo.
